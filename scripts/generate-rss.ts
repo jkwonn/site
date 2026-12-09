@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync, writeFileSync } from 'fs'
 import { join } from 'path'
-import { parseFrontmatter, type Post } from '../src/lib/frontmatter'
+import { parsePost, postCategories, type Post } from '../src/lib/frontmatter'
 
 const SITE_URL = 'https://jkwon.co'
 const SITE_TITLE = 'jkwon'
@@ -22,19 +22,12 @@ function hasValidDate(dateStr: string): boolean {
 }
 
 const postsDir = join(import.meta.dirname, '..', 'src', 'posts')
-const files = readdirSync(postsDir).filter((f) => f.endsWith('.md'))
-
-const posts: Post[] = files
-  .map((file) => {
-    const raw = readFileSync(join(postsDir, file), 'utf-8')
-    const { data, content } = parseFrontmatter(raw)
-    return {
-      slug: data.slug || file.replace('.md', ''),
-      title: data.title || 'Untitled',
-      date: data.date || '',
-      content,
-    }
-  })
+const posts: Post[] = postCategories
+  .flatMap((category) => readdirSync(join(postsDir, category))
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => parsePost(
+      readFileSync(join(postsDir, category, file), 'utf-8'), file, category,
+    )))
   .filter((post) => hasValidDate(post.date))
 
 posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())

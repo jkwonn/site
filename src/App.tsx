@@ -5,10 +5,7 @@ const navItems = [
   { path: '/', label: 'Home' },
   { path: '/about', label: 'About' },
   { path: '/gear', label: 'Gear' },
-  { path: '/projects', label: 'Projects' },
-  { path: '/videos', label: 'Videos' },
   { path: '/thoughts', label: 'Thoughts' },
-  { path: '/contact', label: 'Contact' },
 ]
 
 const newsItems = [

@@ -1,22 +1,20 @@
-import { parseFrontmatter, type Post } from './frontmatter'
+import { parsePost, type Post, type PostCategory } from './frontmatter'
 
 export type { Post }
 
-const postFiles = import.meta.glob('../posts/*.md', { eager: true, query: '?raw', import: 'default' })
+const postFiles = import.meta.glob(['../posts/daily/*.md', '../posts/writing/*.md'], {
+  eager: true, query: '?raw', import: 'default',
+})
 
 export function getAllPosts(): Post[] {
   const posts: Post[] = []
 
   for (const path in postFiles) {
     const raw = postFiles[path] as string
-    const { data, content } = parseFrontmatter(raw)
-
-    posts.push({
-      slug: data.slug || path.replace('../posts/', '').replace('.md', ''),
-      title: data.title || 'Untitled',
-      date: data.date || '',
-      content,
-    })
+    const parts = path.split('/')
+    const filename = parts[parts.length - 1]
+    const category = parts[parts.length - 2] as PostCategory
+    posts.push(parsePost(raw, filename, category))
   }
 
   return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())

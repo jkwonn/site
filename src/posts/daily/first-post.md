@@ -1,6 +1,6 @@
 ---
 title: wanna log
-date: 2025-01-15
+date: 20250115
 slug: wanna-log
 ---
 
