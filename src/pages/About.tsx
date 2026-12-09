@@ -28,6 +28,13 @@ export default function About() {
         </PreviewLink>
         .
       </p>
+      <p>
+        Contact him at{" "}
+        <a className="email-link" href="mailto:justin@sinter.systems">
+          justin@sinter.systems
+        </a>
+        .
+      </p>
     </article>
   );
 }

@@ -163,11 +163,13 @@ a:focus-visible {
   margin: 0 0 18px;
 }
 
-.preview-link > a {
+.preview-link > a,
+.email-link {
   color: #3366cc;
 }
 
-.preview-link > a:hover {
+.preview-link > a:hover,
+.email-link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -282,7 +284,7 @@ a:focus-visible {
 
 .gear-table td {
   padding: 1px 0;
-  vertical-align: top;
+  vertical-align: baseline;
 }
 
 .gear-row-date {

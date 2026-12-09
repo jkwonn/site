@@ -1,5 +1,5 @@
 ---
-title: wanna log
+title: Wanna Log
 date: 20250115
 slug: wanna-log
 ---
