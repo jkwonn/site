@@ -24,7 +24,8 @@ export function parsePost(raw: string, filename: string, category: PostCategory)
 }
 
 export function parseFrontmatter(raw: string): { data: Record<string, string>; content: string } {
-  const lines = raw.split('\n')
+  // Allow blank lines or a byte-order mark before the frontmatter delimiter.
+  const lines = raw.trimStart().split('\n')
   const data: Record<string, string> = {}
   let contentStart = 0
 
