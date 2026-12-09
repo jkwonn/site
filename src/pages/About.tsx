@@ -1,22 +1,32 @@
-import PreviewLink from '../components/PreviewLink'
+import PreviewLink from "../components/PreviewLink";
 
 export default function About() {
   return (
     <article className="about-content">
       <p>
         Justin Kwon is an engineer interested in building software that lives in
-        the real world. He is currently building faster plastics manufacturing
-        factories as a co founder at{' '}
-        <PreviewLink href="https://sinter.systems" image="/previews/sinter.jpg" label="sinter.systems">
+        the real world. He is currently working on faster plastics manufacturing
+        factories as a co-founder at{" "}
+        <PreviewLink
+          href="https://sinter.systems"
+          image="/previews/sinter.jpg"
+          label="sinter.systems"
+        >
           Sinter
-        </PreviewLink>.
+        </PreviewLink>
+        .
       </p>
       <p>
         Outside of work, he enjoys reading, taking care of his fish, and making
-        videos under the alias{' '}
-        <PreviewLink href="https://www.youtube.com/@jkwonnn" image="/previews/jkwon-youtube.jpg" label="youtube.com/@jkwonnn">
+        videos under the alias{" "}
+        <PreviewLink
+          href="https://www.youtube.com/@jkwonnn"
+          image="/previews/jkwon-youtube.jpg"
+          label="youtube.com/@jkwonnn"
+        >
           jkwon
-        </PreviewLink>.
+        </PreviewLink>
+        .
       </p>
     </article>
   );
